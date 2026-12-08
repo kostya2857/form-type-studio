@@ -21,7 +21,10 @@ for path in pages:
  if len(p.ids)!=len(set(p.ids)):errors.append(f'{path.name}: duplicate IDs')
  for url in p.links:
   parts=urlsplit(url)
-  if parts.scheme or not parts.path:continue
+  if parts.scheme:
+   if 'tildacdn.com' in parts.netloc:errors.append(f'{path.name}: external Tilda asset {url}')
+   continue
+  if not parts.path:continue
   if parts.path.startswith('/'):errors.append(f'{path.name}: absolute site path {url}')
   if not (ROOT/unquote(parts.path)).is_file():errors.append(f'{path.name}: missing {url}')
  if re.search(r'<style>|<script>(?!\s*</script>)',text):errors.append(f'{path.name}: inline code instead of shared files')
