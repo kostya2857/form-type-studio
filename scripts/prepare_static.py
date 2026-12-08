@@ -13,10 +13,11 @@ for key in cdn:shutil.copy2(SOURCE/f'assets/letter-{key}.png',assetdir/f'letter-
 for name in ['form-volume.glb','Form-Volume-A-demo.obj','form-volume-studio.blend','mesh.json']:
  shutil.copy2(SOURCE/'assets'/name,assetdir/name)
 def transform(code):
+ # Replace asset URLs before route slugs: /form-volume also occurs in filenames.
+ for key,url in cdn.items():code=code.replace(url,'assets/letter-'+key+'.png')
  for slug,target in mapping.items():
   code=code.replace('/'+slug,target+'.html')
   code=code.replace('data-page="'+slug+'"','data-page="'+target+'"')
- for key,url in cdn.items():code=code.replace(url,'assets/letter-'+key+'.png')
  code=code.replace("root.querySelectorAll('a[href^=\"/form-\"],a[href^=\"form-\"]')", "root.querySelectorAll('a[href*=\".html\"]')")
  code=code.replace("location.pathname.replace(/\\.html$/,'').endsWith(a.dataset.page)","(location.pathname.endsWith('/')?'index':location.pathname.split('/').pop().replace(/\\.html$/,'')).endsWith(a.dataset.page)")
  for a,b in {
