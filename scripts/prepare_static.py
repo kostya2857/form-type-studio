@@ -1,8 +1,10 @@
 """Convert the existing FORM TYPE sources to a buildless GitHub Pages site."""
-import json,re,shutil
+import argparse,json,re,shutil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=Path(r'C:\Users\PC\Documents\ChatGPT\сайт шрифт студии')
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source',type=Path,required=True,help='Folder with the original Tilda manifest and assets')
+SOURCE=parser.parse_args().source.resolve()
 mapping={'form-type':'index','form-studio':'studio','form-fonts':'fonts','form-volume':'volume','form-licenses':'licenses','form-checkout':'checkout','form-account':'account'}
 manifest=json.loads((SOURCE/'tilda-manifest.json').read_text('utf-8'))
 cdn=json.loads((SOURCE/'assets/cdn.json').read_text('utf-8'))
